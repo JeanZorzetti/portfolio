@@ -1,0 +1,28 @@
+---
+import { projects } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<div class="grid sm:grid-cols-2 gap-6">
+  {projects.map((p) => (
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block border border-border-subtle bg-surface rounded-lg p-4 hover:border-accent/50 transition-colors"
+    >
+      <h3 class="font-semibold">{p.name}</h3>
+      <p class="text-sm mt-1 text-text-secondary">{p.blurb[lang]}</p>
+      <ul class="flex flex-wrap gap-2 mt-3 text-xs font-mono">
+        {p.stack.map((s) => (
+          <li class="border border-border-subtle rounded px-2 py-0.5">{s}</li>
+        ))}
+      </ul>
+    </a>
+  ))}
+</div>
