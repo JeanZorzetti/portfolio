@@ -1,0 +1,29 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Same page, other locale — so the toggle preserves where the reader is.
+const path = Astro.url.pathname;
+const ptPath = lang === 'en' ? `/pt${path === '/' ? '' : path}` : path;
+const enPath = lang === 'pt' ? path.replace(/^\/pt/, '') || '/' : path;
+---
+
+<header class="flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
+  <a href={lang === 'en' ? '/' : '/pt/'} class="font-semibold">Jean Zorzetti</a>
+  <nav class="flex items-center gap-6 text-sm">
+    <a href={lang === 'en' ? '/#work' : '/pt/#work'}>{t('nav.work')}</a>
+    <a href={lang === 'en' ? '/about' : '/pt/about'}>{t('nav.about')}</a>
+    <a href="mailto:jeanzorzetti@gmail.com">{t('nav.contact')}</a>
+    <span class="flex gap-2 text-xs uppercase tracking-wide">
+      <a href={enPath} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      /
+      <a href={ptPath} aria-current={lang === 'pt' ? 'page' : undefined}>PT</a>
+    </span>
+  </nav>
+</header>
