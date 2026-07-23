@@ -1,1 +1,29 @@
 @import "tailwindcss";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@plugin "@tailwindcss/typography";
+
+/* Single source of truth for color and type — spec section E.
+   docs/superpowers/specs/2026-07-23-portfolio-design.md (ai-job-search repo).
+   Dark-only site: no light variant, no `dark:` variants anywhere. */
+@theme {
+  --color-canvas: #0b0f19;
+  --color-surface: #161e2e;
+  --color-border-subtle: #2a3547;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-accent: #f59e0b;
+  --color-accent-semantic: #10b981;
+  --font-sans: 'Geist Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
