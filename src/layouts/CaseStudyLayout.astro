@@ -1,0 +1,32 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'case-studies'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const { Content } = await render(entry);
+const { title, role, stack, liveUrl, repoUrl, summary } = entry.data;
+---
+
+<BaseLayout lang={lang} title={`${title} — Jean Zorzetti`} description={summary}>
+  <article class="py-12">
+    <h1 class="text-3xl font-semibold">{title}</h1>
+    <p class="mt-2 text-text-secondary">{role}</p>
+    <ul class="flex flex-wrap gap-2 mt-4 text-xs font-mono">
+      {stack.map((s) => (
+        <li class="border border-border-subtle rounded px-2 py-1">{s}</li>
+      ))}
+    </ul>
+    <div class="flex gap-4 mt-4 text-sm">
+      {liveUrl && <a href={liveUrl} class="underline decoration-accent" target="_blank" rel="noopener noreferrer">Live</a>}
+      {repoUrl && <a href={repoUrl} class="underline decoration-accent" target="_blank" rel="noopener noreferrer">Repo</a>}
+    </div>
+    <div class="prose prose-invert mt-8 max-w-none">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
