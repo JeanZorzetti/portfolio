@@ -1,0 +1,29 @@
+---
+// The page's structural signature: a narrow monospace metadata rail on the
+// left, content on the right. Every section reads like a spec sheet entry,
+// which is also what keeps the page off a centered default axis.
+interface Props {
+  label: string;
+  /** Real count of items in the section — metadata, not decoration. Omitted when there is nothing true to count. */
+  index?: string;
+  id?: string;
+  border?: boolean;
+}
+const { label, index, id, border = true } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'grid gap-x-10 gap-y-6 py-16 md:grid-cols-[9rem_minmax(0,1fr)] md:py-24',
+    border && 'border-t border-border-subtle',
+  ]}
+>
+  <div class="md:sticky md:top-10 md:self-start">
+    <h2 class="eyebrow">{label}</h2>
+    {index && <p class="mt-2 font-mono text-sm text-text-secondary">{index}</p>}
+  </div>
+  <div>
+    <slot />
+  </div>
+</section>

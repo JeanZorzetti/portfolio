@@ -12,18 +12,41 @@ const t = useTranslations(lang);
 const path = Astro.url.pathname;
 const ptPath = lang === 'en' ? `/pt${path === '/' ? '' : path}` : path;
 const enPath = lang === 'pt' ? path.replace(/^\/pt/, '') || '/' : path;
+const home = lang === 'en' ? '/' : '/pt/';
 ---
 
-<header class="flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
-  <a href={lang === 'en' ? '/' : '/pt/'} class="font-semibold">Jean Zorzetti</a>
-  <nav class="flex items-center gap-6 text-sm">
-    <a href={lang === 'en' ? '/#work' : '/pt/#work'}>{t('nav.work')}</a>
-    <a href={lang === 'en' ? '/about' : '/pt/about'}>{t('nav.about')}</a>
-    <a href="mailto:jeanzorzetti@gmail.com">{t('nav.contact')}</a>
-    <span class="flex gap-2 text-xs uppercase tracking-wide">
-      <a href={enPath} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-      /
-      <a href={ptPath} aria-current={lang === 'pt' ? 'page' : undefined}>PT</a>
-    </span>
-  </nav>
+<header class="border-b border-border-subtle">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
+    <!-- The mark is drawn in type rather than loaded as a raster: it stays
+         crisp at any size and matches the lockup in public/logo-lockup.png. -->
+    <a href={home} class="flex items-baseline gap-2 text-lg font-bold tracking-[-0.04em]">
+      <span>JZ<span class="ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.06em] bg-accent"></span></span>
+      <span class="text-sm font-medium tracking-normal text-text-secondary">Jean Zorzetti</span>
+    </a>
+
+    <nav class="flex items-center gap-5 text-sm">
+      <a href={`${lang === 'en' ? '' : '/pt'}/#work`} class="text-text-secondary transition-colors hover:text-text-primary">
+        {t('nav.work')}
+      </a>
+      <a href={lang === 'en' ? '/about' : '/pt/about'} class="text-text-secondary transition-colors hover:text-text-primary">
+        {t('nav.about')}
+      </a>
+      <a href="mailto:jeanzorzetti@gmail.com" class="text-text-secondary transition-colors hover:text-text-primary">
+        {t('nav.contact')}
+      </a>
+      <span class="flex items-center gap-1.5 border-l border-border-subtle pl-5 font-mono text-xs">
+        <a
+          href={enPath}
+          aria-current={lang === 'en' ? 'page' : undefined}
+          class:list={[lang === 'en' ? 'text-accent' : 'text-text-secondary hover:text-text-primary']}
+        >EN</a>
+        <span class="text-border-subtle">/</span>
+        <a
+          href={ptPath}
+          aria-current={lang === 'pt' ? 'page' : undefined}
+          class:list={[lang === 'pt' ? 'text-accent' : 'text-text-secondary hover:text-text-primary']}
+        >PT</a>
+      </span>
+    </nav>
+  </div>
 </header>

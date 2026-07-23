@@ -2,16 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout
-  lang="en"
-  title="404 — Jean Zorzetti"
-  description="Page not found."
->
-  <div class="py-24 text-center">
-    <p>Page not found. / Página não encontrada.</p>
-    <p class="mt-4">
-      <a href="/" class="underline">Back home</a> ·
-      <a href="/pt/" class="underline">Voltar ao início</a>
-    </p>
-  </div>
+<BaseLayout lang="en" title="404 — Jean Zorzetti" description="Page not found.">
+  <section class="py-28 md:py-40">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-4 max-w-2xl text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+      This page doesn't exist.<br />
+      <span class="text-text-secondary">Esta página não existe.</span>
+    </h1>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="rounded-sm border border-border-subtle px-5 py-2.5 text-sm transition-colors hover:border-accent hover:text-accent"
+      >
+        Back home
+      </a>
+      <a
+        href="/pt/"
+        class="rounded-sm border border-border-subtle px-5 py-2.5 text-sm transition-colors hover:border-accent hover:text-accent"
+      >
+        Voltar ao início
+      </a>
+    </div>
+  </section>
 </BaseLayout>

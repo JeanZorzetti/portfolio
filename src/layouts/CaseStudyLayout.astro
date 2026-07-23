@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { render, type CollectionEntry } from 'astro:content';
+import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -10,22 +11,60 @@ interface Props {
 const { entry, lang } = Astro.props;
 const { Content } = await render(entry);
 const { title, role, stack, liveUrl, repoUrl, summary } = entry.data;
+const t = useTranslations(lang);
+const back = lang === 'en' ? '/#work' : '/pt/#work';
 ---
 
 <BaseLayout lang={lang} title={`${title} — Jean Zorzetti`} description={summary}>
-  <article class="py-12">
-    <h1 class="text-3xl font-semibold">{title}</h1>
-    <p class="mt-2 text-text-secondary">{role}</p>
-    <ul class="flex flex-wrap gap-2 mt-4 text-xs font-mono">
-      {stack.map((s) => (
-        <li class="border border-border-subtle rounded px-2 py-1">{s}</li>
-      ))}
-    </ul>
-    <div class="flex gap-4 mt-4 text-sm">
-      {liveUrl && <a href={liveUrl} class="underline decoration-accent" target="_blank" rel="noopener noreferrer">Live</a>}
-      {repoUrl && <a href={repoUrl} class="underline decoration-accent" target="_blank" rel="noopener noreferrer">Repo</a>}
-    </div>
-    <div class="prose prose-invert mt-8 max-w-none">
+  <article class="py-16 md:py-24">
+    <a href={back} class="eyebrow transition-colors hover:text-accent">&larr; {t('featured.heading')}</a>
+
+    <header class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-[9rem_minmax(0,1fr)]">
+      <div class="md:pt-3">
+        <p class="eyebrow">{role}</p>
+      </div>
+      <div>
+        <h1 class="max-w-3xl text-[clamp(2.25rem,6vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+          {title}
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">{summary}</p>
+
+        <ul class="mt-8 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-text-secondary">
+          {stack.map((s) => (
+            <li class="after:ml-3 after:text-border-subtle after:content-['/'] last:after:content-['']">{s}</li>
+          ))}
+        </ul>
+
+        {(liveUrl || repoUrl) && (
+          <div class="mt-6 flex flex-wrap gap-3">
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-sm border border-border-subtle px-4 py-2 font-mono text-xs transition-colors hover:border-accent hover:text-accent"
+              >
+                Live &#8599;
+              </a>
+            )}
+            {repoUrl && (
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-sm border border-border-subtle px-4 py-2 font-mono text-xs transition-colors hover:border-accent hover:text-accent"
+              >
+                Repo &#8599;
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div
+      class="prose prose-invert mt-16 max-w-2xl border-t border-border-subtle pt-12 prose-p:leading-relaxed prose-p:text-text-secondary prose-strong:text-text-primary prose-a:text-accent prose-a:no-underline hover:prose-a:underline md:ml-[calc(9rem+2.5rem)]"
+    >
       <Content />
     </div>
   </article>

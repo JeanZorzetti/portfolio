@@ -10,10 +10,13 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="px-6 py-8 max-w-4xl mx-auto text-sm flex justify-between">
-  <span>&copy; {year} Jean Zorzetti. {t('footer.rights')}</span>
-  <span class="flex gap-4">
-    <a href="https://github.com/JeanZorzetti" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://www.linkedin.com/in/jean-zorzetti-772742239/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-  </span>
+<footer class="border-t border-border-subtle">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-10 font-mono text-xs text-text-secondary">
+    <span>&copy; {year} Jean Zorzetti. {t('footer.rights')}</span>
+    <span class="flex gap-5">
+      <a href="https://github.com/JeanZorzetti" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">GitHub</a>
+      <a href="https://www.linkedin.com/in/jean-zorzetti-772742239/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">LinkedIn</a>
+      <a href="mailto:jeanzorzetti@gmail.com" class="transition-colors hover:text-accent">Email</a>
+    </span>
+  </div>
 </footer>

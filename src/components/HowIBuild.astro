@@ -1,0 +1,40 @@
+---
+import { howIBuildSteps } from '../data/how-i-build';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Numbered because this genuinely is a sequence — spec, then execution, then
+// review, then ship. Order carries information the reader needs.
+// Emerald is only allowed on steps that literally succeeded (spec section E).
+const succeeded = (status: string) => status === 'PASSED' || status === 'DEPLOYED';
+---
+
+<ol class="relative border-l border-border-subtle">
+  {howIBuildSteps.map((step) => (
+    <li class="relative pb-10 pl-8 last:pb-0">
+      <span
+        class="absolute -left-px top-2 h-px w-5 bg-border-subtle"
+        aria-hidden="true"
+      ></span>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-mono text-xs text-text-secondary">{step.num}</span>
+        <span
+          class:list={[
+            'rounded-sm border px-2 py-0.5 font-mono text-[0.65rem] tracking-wider',
+            succeeded(step.status)
+              ? 'border-accent-semantic/30 bg-accent-semantic/10 text-accent-semantic'
+              : 'border-accent/30 bg-accent/10 text-accent',
+          ]}
+        >
+          {step.status}
+        </span>
+      </div>
+      <h3 class="mt-3 text-lg font-semibold tracking-[-0.01em]">{step.title[lang]}</h3>
+      <p class="mt-2 max-w-xl leading-relaxed text-text-secondary">{step.desc[lang]}</p>
+    </li>
+  ))}
+</ol>

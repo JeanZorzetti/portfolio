@@ -1,0 +1,53 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// The hero thesis: a build manifest, not a stat block. Every value here is a
+// fact a hiring engineer wants in the first three seconds.
+const manifest = [
+  { key: t('meta.role.label'), value: t('meta.role.value') },
+  { key: t('meta.based.label'), value: t('meta.based.value') },
+  { key: t('meta.shipping.label'), value: t('meta.shipping.value') },
+  { key: t('meta.method.label'), value: t('meta.method.value') },
+];
+---
+
+<section class="py-20 md:py-28">
+  <h1 class="max-w-3xl text-[clamp(2.5rem,7vw,4.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+    {t('hero.tagline')}<span class="cursor-bar" aria-hidden="true"></span>
+  </h1>
+
+  <p class="mt-7 max-w-2xl text-lg leading-relaxed text-text-secondary">
+    {t('hero.subtitle')}
+  </p>
+
+  <dl class="mt-12 max-w-2xl border-t border-border-subtle">
+    {manifest.map((row) => (
+      <div class="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border-subtle py-3">
+        <dt class="eyebrow pt-0.5">{row.key}</dt>
+        <dd class="font-mono text-sm leading-relaxed text-text-primary">{row.value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="mt-10 flex flex-wrap gap-3">
+    <a
+      href="mailto:jeanzorzetti@gmail.com"
+      class="rounded-sm bg-accent px-5 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-85"
+    >
+      {t('cta.contact')}
+    </a>
+    <a
+      href="/resume-jean-zorzetti.pdf"
+      class="rounded-sm border border-border-subtle px-5 py-2.5 text-sm font-medium transition-colors hover:border-text-secondary"
+    >
+      {t('cta.resume')}
+    </a>
+  </div>
+</section>

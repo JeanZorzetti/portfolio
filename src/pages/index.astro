@@ -1,9 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import CaseStudyList from '../components/CaseStudyList.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import HowIBuild from '../components/HowIBuild.astro';
+import { projects } from '../data/projects';
 import { useTranslations } from '../i18n/utils';
-import { howIBuildSteps } from '../data/how-i-build';
 
 const t = useTranslations('en');
 const caseStudies = (await getCollection('case-studies', ({ id }) => id.startsWith('en/')))
@@ -15,63 +19,17 @@ const caseStudies = (await getCollection('case-studies', ({ id }) => id.startsWi
   title="Jean Zorzetti — Full-Stack Engineer, AI-augmented"
   description={t('hero.subtitle')}
 >
-  <section class="py-16">
-    <h1 class="text-4xl font-bold">{t('hero.tagline')}</h1>
-    <p class="mt-4 text-lg text-text-secondary max-w-2xl">
-      {t('hero.subtitle')}
-    </p>
-    <div class="mt-6 flex gap-4">
-      <a href="mailto:jeanzorzetti@gmail.com" class="border border-border-subtle rounded px-4 py-2 hover:border-accent transition-colors">
-        {t('cta.contact')}
-      </a>
-      <a href="/resume-jean-zorzetti.pdf" class="border border-border-subtle rounded px-4 py-2 hover:border-accent transition-colors">
-        {t('cta.resume')}
-      </a>
-    </div>
-  </section>
+  <Hero lang="en" />
 
-  <section id="work" class="py-12">
-    <h2 class="text-2xl font-semibold mb-6">{t('featured.heading')}</h2>
-    <div class="grid gap-6">
-      {caseStudies.map((entry) => (
-        <a
-          href={`/work/${entry.id.replace(/^en\//, '')}`}
-          class="block border border-border-subtle bg-surface rounded-lg p-6 hover:border-accent/50 transition-colors"
-        >
-          <h3 class="text-xl font-semibold">{entry.data.title}</h3>
-          <p class="mt-2 text-text-secondary">{entry.data.summary}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+  <Section id="work" label={t('featured.heading')} index={String(caseStudies.length).padStart(2, '0')}>
+    <CaseStudyList entries={caseStudies} lang="en" />
+  </Section>
 
-  <section class="py-12">
-    <h2 class="text-2xl font-semibold mb-6">{t('grid.heading')}</h2>
+  <Section label={t('grid.heading')} index={String(projects.length).padStart(2, '0')}>
     <ProjectGrid lang="en" />
-  </section>
+  </Section>
 
-  <section class="py-12 border-t border-border-subtle">
-    <h2 class="text-2xl font-semibold mb-6">{t('howibuild.heading')}</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      {howIBuildSteps.map((step) => (
-        <div class="bg-surface border border-border-subtle p-5 rounded-lg">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-text-secondary">{step.num}</span>
-            <span
-              class:list={[
-                'text-xs font-mono px-2 py-0.5 rounded border',
-                step.status === 'PASSED' || step.status === 'DEPLOYED'
-                  ? 'text-accent-semantic border-accent-semantic/30 bg-accent-semantic/10'
-                  : 'text-accent border-accent/30 bg-accent/10',
-              ]}
-            >
-              {step.status}
-            </span>
-          </div>
-          <h3 class="text-lg font-semibold text-text-primary mb-1">{step.title.en}</h3>
-          <p class="text-sm text-text-secondary">{step.desc.en}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+  <Section label={t('howibuild.heading')}>
+    <HowIBuild lang="en" />
+  </Section>
 </BaseLayout>

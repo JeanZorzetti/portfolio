@@ -10,6 +10,7 @@ interface Props {
   lang: Lang;
 }
 const { title, description, lang } = Astro.props;
+const skip = lang === 'pt' ? 'Ir para o conteúdo' : 'Skip to content';
 ---
 
 <!doctype html>
@@ -20,10 +21,22 @@ const { title, description, lang } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/logo-lockup.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="bg-canvas text-text-primary font-sans">
+  <body class="bg-canvas font-sans text-text-primary">
+    <a
+      href="#main"
+      class="sr-only rounded-sm bg-accent px-4 py-2 text-canvas focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    >
+      {skip}
+    </a>
     <Header lang={lang} />
-    <main class="px-6 max-w-4xl mx-auto">
+    <main id="main" class="mx-auto max-w-5xl px-6">
       <slot />
     </main>
     <Footer lang={lang} />
