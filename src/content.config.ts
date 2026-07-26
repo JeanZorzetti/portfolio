@@ -6,15 +6,18 @@ import { glob } from 'astro/loaders';
 // The `en/` and `pt/` prefixes are how the routes split by locale.
 const caseStudies = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/case-studies' }),
-  schema: z.object({
-    title: z.string(),
-    role: z.string(),
-    stack: z.array(z.string()),
-    liveUrl: z.string().url().optional(),
-    repoUrl: z.string().url().optional(),
-    order: z.number(),
-    summary: z.string(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      role: z.string(),
+      stack: z.array(z.string()),
+      liveUrl: z.string().url().optional(),
+      repoUrl: z.string().url().optional(),
+      order: z.number(),
+      summary: z.string(),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+    }),
 });
 
 export const collections = {

@@ -4,6 +4,8 @@ role: "Founder & Lead Full-Stack Developer"
 stack: ["Astro", "Next.js", "Prisma", "PostgreSQL"]
 repoUrl: "https://github.com/JeanZorzetti/roilabs"
 order: 3
+cover: "../../../assets/work/roi-labs.png"
+coverAlt: "ROI Labs landing page: the headline \"Construímos sua venda online. Você paga quando vende\" beside a spec card listing the niche, status, zero fixed cost and one-partner-per-niche exclusivity."
 summary: "A venture-marketplace monorepo — institutional site, e-commerce, and admin panel — architected upfront to scale to 30+ market niches, one operator per niche per hub."
 ---
 

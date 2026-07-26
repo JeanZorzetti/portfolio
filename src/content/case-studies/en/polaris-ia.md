@@ -5,6 +5,8 @@ stack: ["Next.js 16", "TypeScript", "PostgreSQL", "pgvector"]
 liveUrl: "https://polarisia.com.br"
 repoUrl: "https://github.com/JeanZorzetti/sofia-ia"
 order: 2
+cover: "../../../assets/work/polaris-ia.png"
+coverAlt: "Polaris IA team view: the Code Factory team with its Polaris Architect, Next.js Engineer and Code Reviewer agents, plus webhook outputs, scheduling and the mission prompt box with run cost and token counts."
 summary: "An open-source (MIT) multi-agent orchestration platform: a visual pipeline editor for building teams of AI agents that collaborate, reject, and retry each other's work."
 ---
 

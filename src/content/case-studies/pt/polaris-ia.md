@@ -5,6 +5,8 @@ stack: ["Next.js 16", "TypeScript", "PostgreSQL", "pgvector"]
 liveUrl: "https://polarisia.com.br"
 repoUrl: "https://github.com/JeanZorzetti/sofia-ia"
 order: 2
+cover: "../../../assets/work/polaris-ia.png"
+coverAlt: "Tela de time do Polaris IA: o time Code Factory com os agentes Arquiteto Polaris, Engenheiro Next.js e Revisor de Código, além dos outputs de webhook, agendamentos e a caixa de missão com custo e tokens do run."
 summary: "Uma plataforma open-source (MIT) de orquestração multi-agente: um editor visual de pipeline pra montar times de agentes de IA que colaboram, rejeitam e refazem o trabalho um do outro."
 ---
 

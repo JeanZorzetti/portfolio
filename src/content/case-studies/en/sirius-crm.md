@@ -5,6 +5,8 @@ stack: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL"]
 liveUrl: "https://siriuscrm.com.br"
 repoUrl: "https://github.com/JeanZorzetti/sirius"
 order: 1
+cover: "../../../assets/work/sirius-crm.png"
+coverAlt: "Sirius CRM sales pipeline: a kanban board with Lead, Prospecting, Qualification, Proposal and Closing stages, plus the AI mode and WhatsApp chat entries in the sidebar. Contact details are blurred."
 summary: "A multi-tenant B2B CRM for Brazilian SMEs, with a visual pipeline, automations, and analytics — and an architecture proven reusable enough to fork into a new industry vertical in days."
 ---
 
