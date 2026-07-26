@@ -1,6 +1,7 @@
 ---
 title: "ROI Labs Growth Partner"
 role: "Founder & Lead Full-Stack Developer"
+category: "saas"
 stack: ["Astro", "Next.js", "Prisma", "PostgreSQL"]
 repoUrl: "https://github.com/JeanZorzetti/roilabs"
 order: 3

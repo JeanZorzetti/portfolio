@@ -1,6 +1,7 @@
 ---
 title: "Sirius CRM"
 role: "Founder & Lead Full-Stack Developer"
+category: "saas"
 stack: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL"]
 liveUrl: "https://siriuscrm.com.br"
 repoUrl: "https://github.com/JeanZorzetti/sirius"

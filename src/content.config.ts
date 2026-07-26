@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { categories, type Category } from './data/projects';
 
 // Entry ids are the file path relative to `base`, without extension —
 // e.g. `src/content/case-studies/en/sirius-crm.md` -> `en/sirius-crm`.
@@ -10,6 +11,7 @@ const caseStudies = defineCollection({
     z.object({
       title: z.string(),
       role: z.string(),
+      category: z.enum(Object.keys(categories) as [Category, ...Category[]]),
       stack: z.array(z.string()),
       liveUrl: z.string().url().optional(),
       repoUrl: z.string().url().optional(),

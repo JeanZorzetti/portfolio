@@ -1,6 +1,7 @@
 ---
 title: "Polaris IA"
 role: "Founder & Lead Full-Stack Developer"
+category: "ai"
 stack: ["Next.js 16", "TypeScript", "PostgreSQL", "pgvector"]
 liveUrl: "https://polarisia.com.br"
 repoUrl: "https://github.com/JeanZorzetti/sofia-ia"

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
+import { categories } from '../data/projects';
 
 interface Props {
   entries: CollectionEntry<'case-studies'>[];
@@ -21,6 +22,9 @@ const base = lang === 'en' ? '/work' : '/pt/work';
       class="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6 border-b border-border-subtle py-8 first:border-t first:pt-0 transition-colors hover:bg-surface/40"
     >
       <div>
+        <p class="mb-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-text-secondary">
+          {categories[entry.data.category][lang]}
+        </p>
         <h3 class="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">
           {entry.data.title}
         </h3>

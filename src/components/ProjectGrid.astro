@@ -1,5 +1,5 @@
 ---
-import { projects } from '../data/projects';
+import { projects, categories } from '../data/projects';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -16,6 +16,9 @@ const { lang } = Astro.props;
       rel="noopener noreferrer"
       class="group flex flex-col bg-canvas p-6 transition-colors hover:bg-surface"
     >
+      <p class="mb-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-text-secondary">
+        {categories[p.category][lang]}
+      </p>
       <h3 class="flex items-center gap-2 font-semibold">
         {p.name}
         <span
